@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #E3C39D;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+
+    .container {
+        background-color: #A68768;
+        padding: 25px 30px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        width: 100%;
+        max-width: 400px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #f8f8f8;
+        margin-bottom:10px;
+        font-size: 30px;
+    }
+
+    form {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column-reverse; /* label below input */
+    }
+
+    input, select, textarea {
+        padding: 12px 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    label {
+        font-size: 13px;
+        color: #302e2e;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .error {
+        color: #bb0000;
+        font-size: 13px;
+    }
+
+    button {
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background-color: #071739;
+        color: white;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #3d5070;
+    }
+
+    p {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+    a {
+        color: #fcce52;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    a:hover {
+        color: #2575fc;
+    }
+</style>
+
+
+</head>
+<body>
+    <div class="container">
+        <h2>Register Account</h2>
+
+
+    <form method="POST">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            {{ form.username }}
+            <label for="{{ form.username.id_for_label }}">Username:</label>
+            {% if form.username.errors %}
+                {% for error in form.username.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.email }}
+            <label for="{{ form.email.id_for_label }}">Email:</label>
+            {% if form.email.errors %}
+                {% for error in form.email.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.password1 }}
+            <label for="{{ form.password1.id_for_label }}">Password:</label>
+            {% if form.password1.errors %}
+                {% for error in form.password1.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            {{ form.password2 }}
+            <label for="{{ form.password2.id_for_label }}">Confirm Password:</label>
+            {% if form.password2.errors %}
+                {% for error in form.password2.errors %}
+                    <div class="error">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>
+        Already have an account? <a href="{% url 'login_user' %}">Login</a>
+    </p>
+</div>
+
+
+</body>
+</html>

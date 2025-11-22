@@ -1,0 +1,193 @@
+{% extends 'base.html' %}
+{% block title %} Student Payment {% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background: #E3C39D;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        color: #6e1919;
+        margin-bottom: 10px;
+        text-align: center;
+        font-size: 27px;
+        font-weight: bolder;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+        background-color: #A68768;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+        padding: 14px 12px;
+        text-align: center;
+        border-left: 1px solid #ffffff;
+        border-right: 1px solid #ffffff;
+        border-bottom: 1px solid #ffffff;
+        border-top: 1px solid #ffffff;
+    }
+
+    th {
+        background-color: #5f4429;
+        color: rgb(255, 255, 255);
+        font-weight: 600;
+        font-size: 14px;
+        height: 30px;
+    }
+
+    td {
+        font-size: 14px;
+        color: #000000;
+        font-weight: bolder;
+    }
+
+    tr:hover {
+        background-color: #a5885a;
+    }
+
+    a.edit-link, a.delete-link {
+        text-decoration: none;
+        padding: 8px 10px;
+        border-radius: 4px;
+        font-size: 13px;
+        color: rgb(255, 255, 255);
+        margin: 0 3px;
+        display: inline-block;
+        font-weight: 500;
+        transition: all 0.3s;
+    }
+
+    a.edit-link {
+        background-color: #4A6382;
+    }
+
+    a.edit-link:hover {
+        background-color: #1976d2;
+    }
+
+    a.delete-link {
+        background-color: #071739;
+    }
+
+    a.delete-link:hover {
+        background-color: #5969c9;
+    }
+
+    .action-buttons {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+    }
+
+    .action-buttons a {
+        text-decoration: none;
+    }
+
+    .action-buttons button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        background-color: #071739;
+        color: white;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.3s;
+    }
+
+    .action-buttons button:hover {
+        background-color: #5568d3;
+    }
+
+    .empty-message {
+        text-align: center;
+        padding: 40px;
+        color: #6e1919;
+        font-size: 16px;
+        font-weight: bold;
+    }
+
+    @media (max-width: 768px) {
+        .container {
+            padding: 20px;
+        }
+        table, th, td {
+            font-size: 12px;
+        }
+        th, td {
+            padding: 10px 8px;
+        }
+        .action-buttons {
+            flex-direction: column;
+        }
+        .action-buttons button {
+            width: 100%;
+        }
+        a.edit-link, a.delete-link {
+            padding: 5px 5px;
+            font-size: 12px;
+            margin: 2px;
+        }
+    }
+</style>
+
+<div class="container">
+    <h2>Payment List</h2>
+
+    {% if payment %}
+    <div class="table-wrapper">
+        <table>
+            <tr>
+                <th>Payment ID</th>
+                <th>Student ID</th>
+                <th>Amount Paid</th>
+                <th>Payment Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for p1 in payment %}
+            <tr>
+                <td>{{ p1.payment_id }}</td>
+                <td>{{ p1.student_id }}</td>
+                <td>{{ p1.amount_paid }}</td>
+                <td>{{ p1.payment_date }}</td>
+                <td>{{ p1.status }}</td>
+                <td>
+                    <a href="{% url 'edit_payment' p1.id %}" class="edit-link">Edit</a>
+                    <a href="{% url 'delete_payment' p1.id %}" class="delete-link" onclick="return confirm('Delete this payment?');">Delete</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-message">No payments available.</p>
+    {% endif %}
+
+    <div class="action-buttons">
+        <a href="{% url 'add_payment' %}"><button>Add New Payment</button></a>
+        <a href="{% url 'dashboard' %}"><button>Back to Dashboard</button></a>
+    </div>
+</div>
+
+{% endblock %}

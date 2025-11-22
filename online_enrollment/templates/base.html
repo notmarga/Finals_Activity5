@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+
+</head>
+<style>
+    body{
+        background-color: #E3C39D;
+    }
+    h1{
+        text-align: center;
+    }
+</style>
+
+
+<body>
+    <header>
+        <h1>ONLINE ENROLLMENT DATA</h1>
+    </header>
+
+    <main>
+        <div class="service-box">
+            {% block content%}{% endblock%}
+        </div>
+    </main>
+
+ 
+
+</body>
+</html>
